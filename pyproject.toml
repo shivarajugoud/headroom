@@ -178,6 +178,10 @@ langchain = [
 agno = [
     "agno>=1.0.0",
 ]
+# CrewAI agent framework integration
+crewai = [
+    "crewai>=0.80.0",
+]
 # AWS Strands Agents SDK integration
 strands = [
     "strands-agents>=0.1.0",

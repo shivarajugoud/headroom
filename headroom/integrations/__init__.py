@@ -103,6 +103,20 @@ try:
 except ImportError:
     _AGNO_AVAILABLE = False
 
+# Re-export from crewai subpackage (optional dependency)
+try:
+    from .crewai import (
+        HeadroomCrewAILLM,
+        crewai_available,
+        get_model_name_from_crewai,
+    )
+    from .crewai import OptimizationMetrics as CrewAIOptimizationMetrics
+    from .crewai import get_headroom_provider as get_crewai_provider
+
+    _CREWAI_AVAILABLE = True
+except ImportError:
+    _CREWAI_AVAILABLE = False
+
 __all__ = [
     # LangChain Core
     "HeadroomChatModel",
@@ -156,4 +170,10 @@ __all__ = [
     "get_model_name_from_agno",
     "AgnoOptimizationMetrics",
     "optimize_agno_messages",
+    # CrewAI
+    "HeadroomCrewAILLM",
+    "crewai_available",
+    "get_crewai_provider",
+    "get_model_name_from_crewai",
+    "CrewAIOptimizationMetrics",
 ]
